@@ -1,36 +1,38 @@
 # Télé Libre
 
-Lecteur de chaînes de télévision gratuites, libre et open source (MIT).
-Il affiche la liste publique du projet [iptv-org](https://github.com/iptv-org/iptv) avec recherche, catégories et pays en français, favoris, chaînes récentes, plein écran et fenêtre flottante.
+A free, open-source (MIT) player for free-to-air TV channels.
+It displays the public [iptv-org](https://github.com/iptv-org/iptv) channel list with search, categories and countries, favourites, recent channels, full screen and a floating window.
 
-Télé Libre ne diffuse aucun contenu: les flux sont lus depuis leurs diffuseurs d'origine. Beaucoup sont limités à un pays ou hors ligne.
+> **Note:** the app's interface is **in French**. Need another language or a fix? Open an [issue](https://github.com/gwenchnal-dev/tele-libre/issues) and I will look into it.
 
-## Utiliser
+Télé Libre does not host any content: streams are played from their original broadcasters. Many are restricted to one country or offline.
 
-- **Application Mac, installation en une ligne (recommandé)**: ouvrir l'app *Terminal*, coller cette ligne, appuyer sur Entrée:
+## Install and use
+
+- **Mac app, one-line install (recommended):** open the *Terminal* app, paste this line and press Enter:
 
   ```bash
   curl -fsSL https://raw.githubusercontent.com/gwenchnal-dev/tele-libre/main/install.sh | bash
   ```
 
-  L'app s'installe dans Applications et se lance, sans avertissement de macOS.
-- **Application Mac, téléchargement manuel**: télécharger `TeleLibre-Mac.zip` dans l'onglet *Releases*, dézipper, glisser **TeleLibre** dans Applications. L'app n'est pas signée par Apple, donc macOS la bloque au premier lancement:
-  1. cliquer sur **Terminé** (pas sur « Placer dans la corbeille »);
-  2. *Réglages Système → Confidentialité et sécurité*, descendre jusqu'à « TeleLibre a été bloqué » et cliquer sur **Ouvrir quand même**.
-- **Application Windows (64 bits)**: télécharger `TeleLibre-Windows.zip` dans l'onglet *Releases*, clic droit → *Extraire tout*, puis double-cliquer sur `TeleLibre.exe`. Windows affichera « Windows a protégé votre ordinateur » (app non signée): cliquer sur **Informations complémentaires** puis **Exécuter quand même**. Version non testée sur un vrai PC Windows.
-- **Dans un navigateur**: ouvrir `index.html` (certains flux seront bloqués par le navigateur).
+  The app is installed in Applications and launched, with no macOS warning.
+- **Mac app, manual download:** download `TeleLibre-Mac.zip` from the *Releases* tab, unzip it, and drag **TeleLibre** into Applications. The app is not signed by Apple, so macOS blocks it on first launch:
+  1. click **Done** (not "Move to Trash");
+  2. open *System Settings → Privacy & Security*, scroll to "TeleLibre was blocked" and click **Open Anyway**.
+- **Windows app (64-bit):** download `TeleLibre-Windows.zip` from the *Releases* tab, right-click → *Extract All*, then double-click `TeleLibre.exe`. Windows will show "Windows protected your PC" (unsigned app): click **More info** then **Run anyway**. Not tested on a real Windows PC.
+- **In a browser:** open `index.html` (some streams will be blocked by the browser).
 
-## Développer
+## Development
 
 ```bash
 npm install
-npx electron .      # lancer l'app
-npm run build       # fabriquer dist/TeleLibre-Mac.zip (Mac)
+npx electron .      # run the app
+npm run build       # build dist/TeleLibre-Mac.zip (Mac)
 ```
 
-Le code tient dans `index.html` (interface) et `main.js` (fenêtre Electron).
-À chaque version: ajouter une entrée en tête de `CHANGELOG` dans `index.html` et changer `version` dans `package.json`.
+The code lives in `index.html` (interface) and `main.js` (Electron window).
+For each release: add an entry at the top of `CHANGELOG` in `index.html` and bump `version` in `package.json`.
 
-## Licences tierces
+## Third-party licenses
 
-[hls.js](https://github.com/video-dev/hls.js) (Apache-2.0), inclus sous le nom `hls.min.js`. [Electron](https://www.electronjs.org/) (MIT).
+[hls.js](https://github.com/video-dev/hls.js) (Apache-2.0), bundled as `hls.min.js`. [Electron](https://www.electronjs.org/) (MIT).
